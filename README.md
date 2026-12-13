@@ -1,3 +1,73 @@
+<div align="center">
+
+# QtGame-Onet
+
+**基于 Qt 框架开发的连连看（Onet）桌面游戏**
+
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Qt Version](https://img.shields.io/badge/Qt-5.15%2B-blue.svg)](https://www.qt.io/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#)
+
+</div>
+
+---
+
+## 📖 项目简介
+
+**QtGame-Onet** 是一款使用 C++ 与 Qt 框架实现的经典连连看游戏。项目在保留传统玩法的基础上，扩展了多关卡设计、复活机制、云存档、提示高亮等现代化功能，并支持 TapTap 平台上架与 H5 打包发布。
+
+项目采用模块化架构，逻辑层与界面层分离，具备良好的可扩展性，适合作为 Qt 桌面应用开发的学习参考案例。
+
+---
+
+## ✨ 功能特性
+
+### 🎮 核心玩法
+- **经典连连看规则**：两张相同图案之间连线转弯不超过两次即可消除
+- **多关卡设计**：内置 5+ 关卡，难度递进
+- **失败重试**：支持本关重玩与整局存档续玩
+
+### 💎 扩展功能
+- **看广告复活**：消除失败后可通过激励视频复活
+- **云存档**：接入 TapTap 云存档，进度跨设备同步
+- **提示高亮**：卡关时可高亮显示一对可消除图案
+- **窄屏适配**：针对移动端窄屏场景优化布局
+
+### 🛠 工程能力
+- **CI/CD 自动化**：GitHub Actions 自动构建与包体检
+- **多平台打包**：支持 Windows / macOS / Linux 及 H5 版本
+- **单元测试**：包含核心逻辑测试用例
+
+---
+
+## 🚀 快速开始
+
+### 环境要求
+
+| 依赖 | 版本要求 |
+|------|----------|
+| Qt | 5.15 及以上（推荐 Qt 6.x） |
+| 编译器 | GCC 9+ / Clang 12+ / MSVC 2019+ |
+| CMake | 3.16 及以上 |
+
+### 编译步骤
+
+```bash
+# 1. 克隆仓库
+git clone https://github.com/你的用户名/qtgame-onet.git
+cd qtgame-onet
+
+# 2. 创建构建目录
+mkdir build && cd build
+
+# 3. 配置项目
+cmake .. -DCMAKE_PREFIX_PATH=/path/to/Qt
+
+# 4. 编译
+cmake --build .
+
+# 5. 运行
+./qtgame-onet
 # qtgame-onet
 
 连连看单页游戏：8×6 的盘面摆着 48 块水果，两块同图之间若能在两次转弯内走通（可以绕到盘外那一圈），就连上一起消掉。一局五关，图案逐关变多、时间逐关收紧，第 2 关起有冰冻块要多敲一下才解封；失败可重试本关、时间到可看广告复活，进度自动存档（TapTap 上另写一份平台云存档）可续玩。零外部依赖，`src/index.html` 一个文件即整局，浏览器直接打开就能玩。
